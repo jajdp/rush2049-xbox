@@ -5,6 +5,15 @@ All notable changes to this repository. Dates are `YYYY-MM-DD`.
 This file is not translated: it is a historical record that grows with each version, and
 translating it would mean two histories that drift apart.
 
+## [1.0.3] — 2026-12-26
+
+### Changed
+
+- **It has now been played on an Xbox Series S, and it runs well.** The README used to say that console
+  had never been tried, because it had not. It is the same package as on the Series X, with nothing
+  changed for it. The video settings are the same ones too, and the FPS counter reads 60 on the attract
+  demo there. The recipe and the tools are the same as in 1.0.2.
+
 ## [1.0.2] — 2026-11-05
 
 Documentation only, and it narrows a claim instead of widening one: the console has now been

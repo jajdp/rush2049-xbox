@@ -31,7 +31,7 @@ about the command before it.
 | **worleydl's UWP forks and his `uwp-dep` bundle, branch `rt64`** | SDL2 for WinRT, `libuwp`, freetype, dxil and dxcompiler, and the platform patches |
 | **Git and Python 3.13** | Cloning, patching and the tools here |
 | **CMake 3.x** | ⚠ CMake 4 rejects some of this project's submodules |
-| **An Xbox Series X in Developer Mode** and a self-signed certificate | Installing and signing |
+| **An Xbox Series X or Series S in Developer Mode** and a self-signed certificate | Installing and signing |
 | **About 3 GB of disk** | The tree, its submodules and two builds |
 
 ## 2. The recipe

@@ -2,7 +2,7 @@
 
 Cómo llevar **San Francisco Rush 2049: Recompiled**
 ([`n64hub/rush-2049-recomp`](https://github.com/n64hub/rush-2049-recomp)) — una recompilación
-estática sobre **N64Recomp + RT64** — a una **Xbox Series X en modo desarrollador**.
+estática sobre **N64Recomp + RT64** — a una **Xbox Series X o Series S en modo desarrollador**.
 
 *(English: [README.md](README.md))*
 
@@ -20,12 +20,13 @@ USA* (1998). Otro juego, otro proyecto de recompilación y otro autor — si vie
 
 ## En qué consola se probó
 
-**Una Xbox Series X**, en modo desarrollador. Las dos consolas donde se compiló y se probó son
-Series X, así que es el único hardware que cubre lo de aquí.
+**En una Xbox Series X y en una Xbox Series S**, las dos en modo desarrollador.
 
-**Una Series S no se ha probado nunca, ni una vez.** Es otra máquina: menos memoria disponible
-para un juego y una GPU más floja. Puede que funcione, puede que vaya más lento o puede que ni
-arranque; aquí no se ha medido nada sobre ella.
+- **Series X** — donde se construyó y se midió. Toda cifra de aquí que no nombre una consola sale de
+  esta.
+- **Series S** — jugado con mando en diciembre de 2026, y **va bien**: es el mismo paquete, sin cambiar
+  nada para esta consola, y con las mismas opciones de vídeo que se explican más abajo. El contador de
+  FPS marca **60** en la demo de atracción.
 
 ## Hasta dónde llega este port
 

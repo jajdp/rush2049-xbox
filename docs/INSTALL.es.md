@@ -32,7 +32,7 @@ orden anterior.
 | **Los forks UWP de worleydl y su paquete `uwp-dep`, rama `rt64`** | SDL2 para WinRT, `libuwp`, freetype, dxil y dxcompiler, y los parches de plataforma |
 | **Git y Python 3.13** | Clonar, parchear y las herramientas de aquí |
 | **CMake 3.x** | ⚠ CMake 4 rechaza algunos submódulos de este proyecto |
-| **Una Xbox Series X en modo desarrollador** y un certificado autofirmado | Instalar y firmar |
+| **Una Xbox Series X o Series S en modo desarrollador** y un certificado autofirmado | Instalar y firmar |
 | **Unos 3 GB de disco** | El árbol, sus submódulos y dos compilaciones |
 
 ## 2. La receta

@@ -2,7 +2,7 @@
 
 How to take **San Francisco Rush 2049: Recompiled**
 ([`n64hub/rush-2049-recomp`](https://github.com/n64hub/rush-2049-recomp)) — a static
-recompilation built on **N64Recomp + RT64** — to an **Xbox Series X in Developer Mode**.
+recompilation built on **N64Recomp + RT64** — to an **Xbox Series X or Series S in Developer Mode**.
 
 *(Español: [README.es.md](README.es.md))*
 
@@ -20,12 +20,13 @@ USA* (1998). Different game, different recompilation project, different author �
 
 ## Which console this was tested on
 
-**An Xbox Series X**, in Developer Mode. Both consoles this was built and tested on are Series X,
-so that is the only hardware anything here covers.
+**An Xbox Series X and an Xbox Series S**, both in Developer Mode.
 
-**A Series S has never been tried — not once.** It is a different machine: less memory available
-to a game and a weaker GPU. This may work on one, it may run slower, or it may not start at all;
-nothing here has been measured on it.
+- **Series X** — where it was built and measured. Any figure here that does not name a console comes
+  from this one.
+- **Series S** — played with a controller in December 2026, and **it runs well**: the same package, with
+  nothing changed for this console, and the same video settings described below. The FPS counter reads
+  **60** on the attract demo there.
 
 ## Where this port stands
 
