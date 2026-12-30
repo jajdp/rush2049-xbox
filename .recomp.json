@@ -1,0 +1,54 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "San Francisco Rush 2049",
+  "wikidata": "Q1632811",
+  "system": "N64",
+  "type": "recomp",
+  "original": {
+    "region": "USA",
+    "serial": "NUS-NRUE-USA",
+    "sha1": "3f99351d7bb61656614bdb2aa1a90cfe55d1922c",
+    "crc32": "10941439",
+    "size": 12582912
+  },
+  "project": "San Francisco Rush 2049: Recompiled for Xbox (UWP port)",
+  "status": "playable",
+  "targets": [
+    "Xbox Series"
+  ],
+  "toolchain": [
+    "N64recomp",
+    "Rt64"
+  ],
+  "approach": "UWP port of n64hub's static recompilation, made with N64Recomp, on worleydl's UWP libraries; it draws with RT64.",
+  "started": "2026-11-02",
+  "maintainers": [
+    {
+      "name": "jajdp",
+      "link": "https://github.com/jajdp"
+    }
+  ],
+  "links": [
+    {
+      "label": "Original project",
+      "url": "https://github.com/n64hub/rush-2049-recomp"
+    },
+    {
+      "label": "UWP libraries",
+      "url": "https://github.com/worleydl"
+    }
+  ],
+  "help": [
+    "Test Ghost Race, Battle and split screen",
+    "Test the Scenery Culling option set to Reduced on the console",
+    "Make it go on where it was when the console closes it in the background"
+  ],
+  "tags": [
+    "xbox",
+    "uwp",
+    "dev-mode",
+    "racing",
+    "60fps"
+  ],
+  "notes": "This is a port: the recompilation is San Francisco Rush 2049: Recompiled, by n64hub, and the UWP libraries are by worleydl. This repository has what the Xbox needs, as a recipe to build it, with no executables. On a Series X the six Circuit tracks and the Stunt arena were driven with a controller, at 56-60 FPS; on a Series S it also plays well. Still to test: Ghost Race, Battle and split screen."
+}
