@@ -1,0 +1,105 @@
+San Francisco Rush 2049: Recompiled for the Xbox Series: the game's own code.
+
+Everything is behind _UWP or UWP_BUILD, so a build for the PC stays as it was.
+
+- CMakeLists.txt: static libraries instead of a program, which tools/construir.py links with the package's own main.cpp; and
+  the code the game offers to the mods, which tools/construir.py has already compiled, is not compiled again: here it needs no make.
+- src/config.cpp: Scenery Culling starts at Original, as it does in a browser: it is the setting that has been played on the console.
+- src/main.cpp: main() has another name, for that main.cpp to call it, and SDL2 without haptics, which the console's build does not
+  have and which would take the controllers down with it.
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index e908cfa..7f47ec0 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -21,6 +21,13 @@ if (WIN32)
+     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -D_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR")
+ endif()
+ 
++# Xbox Series: static libraries, which the recipe links into the app (its tools/construir.py). _UWP is what turns the code to
++# the console.
++option(UWP_BUILD "Static libraries for the Xbox's app package, and no program" OFF)
++if (UWP_BUILD)
++    add_compile_definitions(_UWP)
++endif()
++
+ # Speed for everything built here, RT64 and the runtime included, not just the game's own code. RelWithDebInfo (the
+ # build the README uses) inlines only functions marked inline by default: inline as Release does, and keep the symbols for
+ # crash traces. And build every x86-64 library for Nehalem (SSE4.2, 2008), which the executable has always been built
+@@ -157,7 +164,10 @@ if (RUSH2049_PATCHES)
+         ${CMAKE_SOURCE_DIR}/RecompiledPatches/patches.c
+         ${CMAKE_SOURCE_DIR}/RecompiledPatches/patches_bin.c
+     )
++endif()
+ 
++# For the Xbox the recipe has made RecompiledPatches already, with no need of make (its tools/construir.py).
++if (RUSH2049_PATCHES AND NOT UWP_BUILD)
+     # make is incremental, so this runs every build and relinks only when a patch source changed.
+     add_custom_target(PatchesBin
+         COMMAND ${CMAKE_COMMAND} -E env CC=${PATCHES_C_COMPILER} LD=${PATCHES_LD} make
+@@ -183,7 +193,11 @@ if (RUSH2049_PATCHES)
+     )
+ endif()
+ 
+-add_executable(Rush2049Recompiled)
++if (UWP_BUILD)
++    add_library(Rush2049Recompiled STATIC)
++else()
++    add_executable(Rush2049Recompiled)
++endif()
+ 
+ target_sources(Rush2049Recompiled PRIVATE
+     ${CMAKE_SOURCE_DIR}/src/main.cpp
+@@ -254,7 +268,9 @@ if (WIN32)
+     FetchContent_MakeAvailable(sdl2)
+     target_include_directories(Rush2049Recompiled PRIVATE ${sdl2_SOURCE_DIR}/include)
+     target_link_directories(Rush2049Recompiled PRIVATE ${sdl2_SOURCE_DIR}/lib/x64)
++endif()
+ 
++if (WIN32 AND NOT UWP_BUILD)
+     add_custom_command(TARGET Rush2049Recompiled POST_BUILD
+         COMMAND ${CMAKE_COMMAND} -E copy_if_different
+             "${sdl2_SOURCE_DIR}/lib/x64/SDL2.dll"
+diff --git a/src/config.cpp b/src/config.cpp
+index 932cb10..326e91d 100644
+--- a/src/config.cpp
++++ b/src/config.cpp
+@@ -542,8 +542,9 @@ void rush2049::init_config() {
+         "scenery is drawn wherever you are, and only <recomp-color primary>Draw Distance</recomp-color> decides how "
+         "far.",
+         scenery_culling_options,
+-#ifdef __EMSCRIPTEN__
+-        // Off costs a page about a third of its frames (docs/web.md), so a browser starts at Original.
++#if defined(__EMSCRIPTEN__) || defined(_UWP)
++        // Off costs a page about a third of its frames (docs/web.md), so a browser starts at Original. An Xbox too: it is
++        // the one that has been played there for hours.
+         SceneryCulling::Original
+ #else
+         SceneryCulling::Off
+diff --git a/src/main.cpp b/src/main.cpp
+index fb4c6c7..7e1b1e6 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -90,8 +90,8 @@ ultramodern::gfx_callbacks_t::gfx_data_t create_gfx() {
+     SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1");
+ 
+     // Emscripten's SDL2 is built without haptics, and asking for them there fails the whole call, gamepads with it.
+-    // Nothing uses them: rumble goes through SDL_JoystickRumble.
+-#ifdef __EMSCRIPTEN__
++    // Nothing uses them: rumble goes through SDL_JoystickRumble. The same goes for SDL2's Xbox build.
++#if defined(__EMSCRIPTEN__) || defined(_UWP)
+     const Uint32 sdl_subsystems = SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER | SDL_INIT_JOYSTICK;
+ #else
+     const Uint32 sdl_subsystems = SDL_INIT_VIDEO | SDL_INIT_GAMECONTROLLER | SDL_INIT_JOYSTICK | SDL_INIT_HAPTIC;
+@@ -595,7 +595,11 @@ static void start_gpu_profiler(int after_seconds, int seconds) {
+     }).detach();
+ }
+ 
++#ifdef _UWP
++int rush2049_uwp_main(int argc, char** argv) { // the app package's main.cpp calls it
++#else
+ int main(int argc, char** argv) {
++#endif
+     rush2049::install_crash_handler();
+ 
+     recomp::Version project_version{};

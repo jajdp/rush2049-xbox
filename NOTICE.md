@@ -4,79 +4,43 @@
 
 ## No affiliation
 
-This project is not affiliated with, endorsed by or connected to **Atari Games** or **Midway**,
-the rights holders of *San Francisco Rush 2049*; nor **Microsoft**; nor the authors of
-[N64Recomp](https://github.com/N64Recomp/N64Recomp), [RT64](https://github.com/rt64/rt64),
-[N64ModernRuntime](https://github.com/N64Recomp/N64ModernRuntime),
-[RecompFrontend](https://github.com/N64Recomp/RecompFrontend), the game project
-[`n64hub/rush-2049-recomp`](https://github.com/n64hub/rush-2049-recomp), the UWP forks by
-**worleydl**, or the cheats mod by **Deozaan**. Nothing here is sold, and nothing here is asked
-for in return.
+An unofficial, non-profit fan project. It is **not affiliated with, endorsed by or connected to** Atari Games, Midway, Nintendo, Microsoft or the
+authors of the projects it relies on. *San Francisco Rush*, *Nintendo 64*, *Xbox* and the other names and brands belong to their respective owners.
+Nothing is sold here.
 
-## What is not distributed here
+## What this repository does not distribute
 
-- **No ROM, no game data, no game assets.** You bring your own ROM; the recipe never downloads
-  one and this repository never contained one.
-- **No recompiled code.** The C the recompiler produces from the ROM is a derivative of the ROM
-  and stays on the machine that built it.
-- **No executable and no package.** No `.exe`, no `.msix`, no `.appx`.
-- **No art.** The package's tiles are not in here; the game's own art least of all.
-- **None of worleydl's patches**, and none of his UWP dependency bundle. The recipe fetches both
-  from his repositories.
-- **No wrapper project.** The `uwp/` folder that produces the appx derives from worleydl's and
-  belongs in his repositories, not here.
-- **None of the game project's own 24 runtime patches.** They are in its repository and the
-  recipe runs the project's own script to apply them.
-- **Not the cheats mod.** [Hotwire 2049](https://github.com/Deozaan/Rush2049RecompCheatsMod) is
-  Deozaan's work; the README only says where to get it and what it does.
+No ROM, and nothing taken out of one: not its code turned into C, nor its pictures, nor its sounds. No built program or package. None of the
+libraries that go in the package. No saved games. No images for the package: the ones used on the consoles have art in them that is not ours. No
+signing certificate, nor the fingerprint of one. The `.gitignore` blocks it all by extension.
 
-## How much of other people's work is quoted, and why
+The scripts download the other projects from where their authors publish them, on your PC, when you run them. The ROM is yours to bring, and
+nothing here looks for it on the internet.
 
-The tools in `tools/` work by matching **exact anchors** in the trees they patch: they find a
-known piece of text and put something in its place. Those anchors are lines of other people's
-code, and the only way to publish a working tool is to publish them.
+## What it does contain of other people's work
 
-**How this was measured.** Every string literal in each tool was taken apart line by line, and
-each line was looked for **only in the files that tool declares it touches** — so a generic line
-is never credited to the wrong file. Each file was checked in two versions: as the project
-publishes it (`HEAD`), and as it stands after worleydl's UWP patches are applied. A line found
-only in the second is the *"theirs"* side of his patch: a fork keeps its original's license, so
-those lines belong to the project they live in and are listed under it.
+The patches need the lines around a change to find its place, and some of the ones they add are those same lines with something changed:
 
-| Project | License | Lines quoted | Where |
-|---|---|---|---|
-| [`n64hub/rush-2049-recomp`](https://github.com/n64hub/rush-2049-recomp) | GPL-3.0 | **17** | `parche_uwp_build.py` — the anchors in `CMakeLists.txt` (13) and `src/main.cpp` (4) |
-| [`rt64`](https://github.com/rt64/rt64) | MIT | **18** | `resolver_conflictos.py` — the conflict markers of `rt64_application.cpp` (9) and `rt64_application_window.cpp` (9) |
-| [`N64ModernRuntime`](https://github.com/N64Recomp/N64ModernRuntime) | GPL-3.0 | **12** | `resolver_conflictos.py` — `addresses.hpp` (7) and `recomp.cpp` (5) |
-| [`RecompFrontend`](https://github.com/N64Recomp/RecompFrontend) | GPL-3.0 | **3** | `parche_data_path.py` — the anchors in `recompui/src/util/file.cpp` |
-| | | **50 in total** | |
+| | Removed and around | Added | Whose it is | License |
+|---|---|---|---|---|
+| `patches/juego.patch` | 5 and 45, in 3 files | 26 | [San Francisco Rush 2049: Recompiled](https://github.com/n64hub/rush-2049-recomp), by n64hub. What is added is ours | GPL-3.0 |
+| `patches/N64ModernRuntime.patch` | 0 and 18, in 2 files | 12 | [N64ModernRuntime](https://github.com/N64Recomp/N64ModernRuntime). What is added follows Daniel Worley's version | GPL-3.0 |
+| `patches/RecompFrontend.patch` | 0 and 64, in 3 files | 138 | [RecompFrontend](https://github.com/N64Recomp/RecompFrontend). What is added follows Daniel Worley's version, except for the frames per second, which are ours | GPL-3.0 |
+| `patches/rt64.patch` | 43 and 232, in 11 files | 186 | [RT64](https://github.com/rt64/rt64). Nearly all that is added is Daniel Worley's; the patch says which four things are ours | MIT |
+| `patches/plume.patch` | 2 and 45, in 1 file | 27 | [plume](https://github.com/renderbag/plume). What is added is Daniel Worley's | MIT |
+| `tools/construir.py` | — | 2 | The options the game's code for mods is compiled with, from its `Makefile` | GPL-3.0 |
+| `LICENSE` | — | all | The text of the GPL-3.0, as the Free Software Foundation publishes it | — |
 
-Of those 50, **24 are in the projects as published** and 26 are the *"theirs"* side of worleydl's
-patches inside `rt64` (17) and `N64ModernRuntime` (9). Some of them carry his comments
-(`// DLW: …`) for that reason.
+Everything else is ours: `src/`, the scripts, the manifest and the documentation. It is under the same license as the game, the GPL-3.0.
 
-Everything the tools **write** is this project's own and is not counted above.
+The page of San Francisco Rush 2049: Recompiled says that almost all of its code, documentation and tests were written by AI agents (Claude), directed
+and play-tested by a person. That is its authors' own statement, repeated here because whoever follows this recipe is going to build that code.
 
-`tools/graphics-xbox.json` quotes nothing: it is a settings file, and every value in it was
-measured on the console.
+## The package you build is yours, and only yours
 
-### Why two of the tools quote nothing of this game's
+It has code of the game inside, taken from your ROM, and pieces by many other people, each with its own license. Do not pass it on: whoever wants one
+can make their own with this same recipe and their own ROM.
 
-`resolver_conflictos.py` and `parche_data_path.py` match text in the **libraries** — `rt64`,
-`N64ModernRuntime` and `RecompFrontend` — and not a line of the game itself. That is why all the
-lines credited to them above belong to those three projects, and why they resolved this tree
-without a single change: what they depend on is the library commits listed in the README, not
-Rush 2049. Their anchors are measured above against **this** tree, which is the only tree
-anything here claims to have been measured on.
+## Takedown
 
-## The game project is written by AI
-
-[`n64hub/rush-2049-recomp`](https://github.com/n64hub/rush-2049-recomp) states in its own README
-that it is written by AI agents, directed and play-tested by a person. That is its authors'
-statement, repeated here because anyone following this recipe should know what they are building,
-not as a judgement of it.
-
-## Contact
-
-If you hold rights in any of the above and want something here taken down, write to
-**jajdpmail@gmail.com** and it will be removed.
+Write to **jajdpmail@gmail.com** and it is taken down. No argument and no delay.

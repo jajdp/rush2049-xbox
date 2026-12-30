@@ -1,176 +1,95 @@
-# San Francisco Rush 2049 on Xbox — the UWP port
+# San Francisco Rush 2049 on Xbox — a UWP port
 
-How to take **San Francisco Rush 2049: Recompiled**
-([`n64hub/rush-2049-recomp`](https://github.com/n64hub/rush-2049-recomp)) — a static
-recompilation built on **N64Recomp + RT64** — to an **Xbox Series X or Series S in Developer Mode**.
+How to take [San Francisco Rush 2049: Recompiled](https://github.com/n64hub/rush-2049-recomp) v0.1.46, which turns the Nintendo 64 game into a program
+for the PC, and run it **on an Xbox Series X or Series S in Developer Mode**.
 
 *(Español: [README.es.md](README.es.md))*
 
-**The platform work is not this repository's.** The UWP forks of RT64, N64ModernRuntime and
-RecompFrontend are [**worleydl**](https://github.com/worleydl)'s, and this game pins library
-commits close enough to them that his patches go in with **four conflicts and nothing else**,
-all four of the same kind. That is the whole reason this port took one evening. What this
-repository adds is what had to change **for this game**: its three source changes, the order the
-patches have to go in, the video settings the console will take, and the record of what went
-wrong.
+It is not an emulator. It is its authors' own program, built for the console, and it runs at 60 FPS.
 
-⚠ **Mind the name.** This is *San Francisco Rush 2049* (2000), **not** *Rush 2: Extreme Racing
-USA* (1998). Different game, different recompilation project, different author — if you came for
-*Rush 2*, this is not the recipe.
+**You need your own ROM of the game**, the US one. There is none here, and nothing about where to get it. It is *San Francisco Rush 2049*, from 2000,
+and not *Rush 2: Extreme Racing USA*, from 1998, which is another game.
 
-## Which console this was tested on
+**To build it and install it: [docs/INSTALL.md](docs/INSTALL.md)**, from an empty folder to the game on the console.
 
-**An Xbox Series X and an Xbox Series S**, both in Developer Mode.
+## Which console it was tested on
 
-- **Series X** — where it was built and measured. Any figure here that does not name a console comes
-  from this one.
-- **Series S** — played with a controller in December 2026, and **it runs well**: the same package, with
-  nothing changed for this console, and the same video settings described below. The FPS counter reads
-  **60** on the attract demo there.
+**On an Xbox Series X and on an Xbox Series S**, both in Developer Mode, and it has been played on both with a controller: on the Series X, the six
+tracks of Circuit from beginning to end and the Stunt arena. That was with a package from before this recipe. What is tested with the one it makes
+now, and what is not, is in [how it was checked](docs/HOW-IT-WORKS.md#how-it-was-checked).
 
-## Where this port stands
+If you play it, [say here how it went](https://github.com/jajdp/rush2049-xbox/issues).
 
-Built from the game's **v0.1.46**. Measured on an Xbox Series X on 2026-11-02, with the
-full Circuit run confirmed on 2026-11-05:
+## What is here
 
 | | |
 |---|---|
-| ✅ Boots, draws and takes controller input | Package «Rush 2049 Recomp» 0.1.0.3, installed through the Device Portal |
-| ✅ **Played through**, with a controller | The six Circuit tracks run end to end, plus the Stunt arena with its jumps — not just the attract demo |
-| ✅ **56–60 FPS** | Measured with a counter drawn over the frame on **R3**. The game has none; this one is a diagnostic tool, described in [`docs/HOW-IT-WORKS.md`](docs/HOW-IT-WORKS.md) rather than shipped here |
-| ✅ The launcher comes up | Start Game / Controls / Settings / Mods / Exit |
-| ✅ The ROM validates by itself | From `LocalState`, with no dialog |
-| ✅ **Mods load**, including the cheats menu | [Hotwire 2049](https://github.com/Deozaan/Rush2049RecompCheatsMod) puts CHEATS in the main menu |
-| ⚠ Three video options have to stay off | They crash the game or break the scenery — the table below |
+| `tools/` | Four scripts that go from an empty folder to a signed package: they download, find your ROM, build and package, with everything at the exact version this was tested with. And the ones they use |
+| `patches/` | What changes in the game and in its libraries, one patch for each. Every patch starts by saying what it does and whose it is |
+| `src/` | The entry point for the console |
+| `package/` | The manifest. There is nothing to edit |
+| `docs/` | [The step by step](docs/INSTALL.md), [how it works](docs/HOW-IT-WORKS.md), [the exact versions](docs/DEPENDENCIES.md) and [the package's images](docs/ASSETS.md), in English and in Spanish |
 
-**What is NOT claimed here:** that every mode runs cleanly. The six Circuit tracks have been
-run end to end on the console; **Ghost Race, Battle and the split-screen modes have not been
-measured there at all.**
+## What is **not** here
 
-## ⚠ The video settings this console will take
+No ROM, nothing taken out of one, no built program, no package, no artwork, no signing certificate, and none of the libraries that go in the package:
+the scripts bring them from where their authors publish them. See [`NOTICE.md`](NOTICE.md).
 
-This is the part that cost the most and the part you most want before starting. Four options
-have to be left alone; **everything else can stay on, high resolution included**, which is the
-one you actually notice.
+## What you need first
 
-```jsonc
-// LocalState\graphics.json  — tools/graphics-xbox.json is this file, ready to upload
-"res_option":      "Auto",       // ✅ the TV's resolution
-"msaa_option":     "None",       // ❌ multisampling does NOT fit beside high resolution
-"hires_font":      "Off",        // ❌ kills the game after 4 s
-"hires_title":     "Original",   // ❌ kills the game after 4 s
-"scenery_culling": "Original",   // ❌ "Off" does not fit either — see below
-// everything else on:
-"ar_option": "Expand", "menu_ratio": "Expand", "game_frame_rate": "60",
-"input_lag": "Reduced", "draw_distance": "Far", "level_of_detail": "High"
-```
-
-| Option | What happens on the console |
+| | |
 |---|---|
-| `hires_font`, `hires_title` | Uncaught C++ exception (`0xE06D7363`) **4 seconds in**, right after overlay 1 loads. Both build textures at runtime and register them with RT64 as a built-in texture pack |
-| `res_option=Auto` **+** `msaa_option=MSAA2X` | Null read (`0xC0000005 … read 0x0000000000000000`) **21 seconds in**: a framebuffer at TV resolution *per MSAA sample* is more than the container grants. Either one alone is fine |
-| `scenery_culling=Off` | Does not crash — it **drops textures**. In the Stunt arena, jumping high, a flat grey band appears over the stands. `Off` draws every scenery object from every stretch of track, and when distant geometry arrives all at once its textures are no longer cached. A missing texture is *«undefined to read, whatever a driver does with it»*, and the GDK driver paints it grey where the desktop one does not |
+| A PC | With Windows 10 or 11, Git, Python 3 and Visual Studio 2022. [INSTALL.md](docs/INSTALL.md) says which parts of it |
+| Your ROM | *San Francisco Rush 2049*, the US one. The scripts tell it by what is in it |
+| An Xbox | Series X or Series S, in Developer Mode |
 
-⚠ **And the method lesson, which is the reusable part:** a 40-second test is not enough to
-approve a video option. The two `hires` ones die at 4 s, but res+MSAA takes 21 s, and with
-everything on at once the game died at 15 s. Test for **at least 3 minutes**, and when each
-piece passes on its own, **test the set as well**: GPU memory failures are cumulative and do not
-show up one at a time.
+## What had to be solved
 
-## What this repository is
+This is what took the time. The recipe already takes care of all of it:
 
-**A recipe, not a product.** There is no ROM, no recompiled code, no executable and no `.msix`
-here — and that is deliberate, not an oversight.
-
-| Piece | What it is |
-|---|---|
-| [`tools/compilar.ps1`](tools/compilar.ps1) | **The whole recipe**, in seven steps you can repeat one at a time: ROM, runtime patches, patches, recompile, the desktop build, static libraries, appx |
-| [`tools/parche_uwp_build.py`](tools/parche_uwp_build.py) | The three changes **the game itself** needs: the `UWP_BUILD` option, renaming `main()`, and `SDL_INIT_HAPTIC`. By exact anchors, idempotent. ⚠ **The anchors are this game's**, which is why it takes the tree and nothing else |
-| [`tools/resolver_conflictos.py`](tools/resolver_conflictos.py) | The four conflicts worleydl's UWP patches hit. What it matches is in the libraries, not in the game, so it resolved this tree untouched |
-| [`tools/parche_data_path.py`](tools/parche_data_path.py) | Defines `recompui_uwp_data_path`. **Without it the appx does not link** |
-| [`tools/graphics-xbox.json`](tools/graphics-xbox.json) | The settings above, ready to upload to `LocalState` |
-| [`docs/HOW-IT-WORKS.md`](docs/HOW-IT-WORKS.md) | The two builds, what this game does differently, and the traps |
-| [`docs/INSTALL.md`](docs/INSTALL.md) | What you need, the commands, and getting it onto the console |
-
-The game is **GPL-3.0**, so its code can be quoted and the changes to it are published here. What
-is quoted, how much and from where is measured in [`NOTICE.md`](NOTICE.md).
-
-## The two things to understand before trying
-
-**1. The Visual Studio generator will NOT do for the game's libraries.** MSBuild only has the
-`v143` toolset for "Application Type = UWP", not `ClangCL`, so `-T ClangCL` with `WindowsStore`
-gives `error MSB8020`; and with `cl.exe` the whole ecosystem falls over, because it is written
-for clang. The right way is **Ninja + clang-cl**, with the libraries as a **desktop** target:
-what makes them UWP is the `_UWP` macro the patches define. The only genuine `WindowsStore`
-project is the appx one.
-
-**2. The platform work comes from worleydl's forks**, not from here: `rt64-dev` (branch
-`uwp-dk64`), `N64ModernRuntime-dev` (`uwp-rebase`), `RecompFrontend-dev` (`uwp-compat`) and the
-[`worleydl/uwp-dep`](https://github.com/worleydl/uwp-dep) bundle, **branch `rt64`**.
-
-**The commits this game pins** are what decide how much of worleydl's work you get for free, so
-check them first in any tree you are about to patch. If they match, everything below applies as
-written; if they do not, expect the conflicts somewhere else.
-
-| Library | Commit pinned here | Against worleydl's UWP patches |
+| | Symptom | Fix |
 |---|---|---|
-| `rt64` | `5473732` | they go in with `--3way`, **2 conflicts** |
-| `N64ModernRuntime` | `cdf5abb` | **2 conflicts**, both of the "keep both sides" kind |
-| `RecompFrontend` | `b2c5c18` | none at all |
-| `N64Recomp-browser` | `14241d9` (v0.159.0) | the web layer; this project patches it itself, in the `runtime` step |
+| 1 | The console only opens UWP apps, and the game is a Windows program | It is built as libraries, and an entry point of our own opens it, with SDL2 and Direct3D 12 |
+| 2 | It closes before it has a window: `SDL not built with haptic (force feedback) support` | The console's SDL2 is built without haptics, and asking for them fails everything asked for with them, controllers included. They are not asked for |
+| 3 | The game looks for the ROM in a folder that nobody can reach | Everything of yours goes to `LocalState`, which the console's portal shows |
+| 4 | **Load ROM** and nothing else, with the ROM in its place | The game looks for one name only, `rush2049.n64.us.z64`, and says nothing if it is another. The recipe leaves your ROM with that one |
+| 5 | It closes after 4 seconds if the letters or the title are made bigger, and both come on | RT64 asked the system for the real path of the folder where they are, and the console does not give it. [It gets it from the text of the path](docs/HOW-IT-WORKS.md#the-letters-and-the-title-made-bigger) |
+| 6 | It closes after 21 seconds with the antialiasing and the TV's resolution on at once; and it leaves specks and dashes at the seams | With the changes to RT64 that go in here it does not close, and [the points of each pixel](docs/HOW-IT-WORKS.md#the-antialiasing) are where the console does look |
+| 7 | A flat gray band over the stands of the Stunt arena, when jumping very high | It came out with the whole track drawn at once. The game comes with [the scenery the Nintendo 64 drew](docs/HOW-IT-WORKS.md#the-scenery) |
+| 8 | There is no way to see why it fails, nor to try it without somebody at the controller | It leaves what it does in text files, and it reads others: [switches for testing](docs/HOW-IT-WORKS.md#switches-for-testing) |
+| 9 | The package does not fit, though there is room | The first installation goes through a small part of the console. A minimal package goes in first, and the real one after it, as an update |
 
-## ⚠ The four things that each cost a failed attempt
+[HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md) has the detail.
 
-None of them is in worleydl's patches or in the game's README — they are what this port had to
-find out:
+## The version of the game
 
-| | What it is |
-|---|---|
-| 1 | **`tools/apply_runtime_patches.sh` has to be run before building, and before worleydl's patches.** The project applies **24 patches of its own** to its submodules — the web layer first, then its own — and without them the game's code calls things the libraries do not have (`ultramodern::set_vi_rate`, `common/rt64_gpu_timings.h`). Its script works out what is already applied by reversing it, so it refuses to run on a submodule that has other changes on top |
-| 2 | **Where the anchors are.** `main()` lives in `src/main.cpp`, not under `src/main/`, and the desktop executable's block in `CMakeLists.txt` reaches further than you would expect: besides copying the DLLs and linking desktop SDL2, it covers the `.rc` icon and `/SUBSYSTEM:WINDOWS`. All of that has to come out of the library build, which is why `parche_uwp_build.py` is specific to this tree |
-| 3 | ⚠ **The ROM's name in `LocalState` carries no version.** The runtime stores it as `<game_id>.z64`, and here the `game_id` is plain `rush2049.n64.us`, so the file is **`rush2049.n64.us.z64`** — no `1.0`, no suffix, nothing. With any other name the launcher just sits on "Load ROM" and says nothing |
-| 4 | **`git clone --recurse-submodules` left six submodules half done** (`json`, `plainargs`, `spirv-cross`, `stb`, `xxHash`, `zstd`), without a word, and the configure died later with *«does not contain a CMakeLists.txt file»*. Repeat `git submodule update --init --recursive` until no folder under `lib/rt64/src/contrib` is empty |
-
-## What it is not
-
-No **ROM**, no recompiled code, no executable, no appx, no game art. Not worleydl's patches
-either — they are in his repositories — nor the UWP bundle, nor the `uwp/` wrapper project
-itself, which derives from his. Nor the FPS counter: it is a diagnostic tool rather than a part
-of the port, so [`docs/HOW-IT-WORKS.md`](docs/HOW-IT-WORKS.md) sets out how it works and where it
-hooks in — in enough detail to write one — instead of shipping it. What this repository holds is
-the recipe, the four tools, the video settings that work, and the record of what went wrong.
+It is **v0.1.46**, from 2026-11-01, the one that has been played on the consoles. Its authors publish new ones often —they were at v0.1.83 on
+2026-12-30—, and this recipe does not follow them: the changes in `patches/` are written over v0.1.46. [What they have done since
+then](https://github.com/n64hub/rush-2049-recomp/releases) is not here.
 
 ## Credits and license
 
-**Almost none of what makes this work is ours.** This repository is a recipe that glues together other people's work; without any one of these pieces there would be no port at all.
+**Almost nothing of what makes this work is ours.** This repository is a recipe that puts together other people's work; without any one of these
+pieces there would be no port.
 
 | What it does | Who made it | License |
 |---|---|---|
-| **[rush-2049-recomp](https://github.com/n64hub/rush-2049-recomp)** — recompiles *San Francisco Rush 2049* | **n64hub** | GPL-3.0 |
-| **[uwp-dep](https://github.com/worleydl/uwp-dep)** — Dawn, SDL3, nod and dxcompiler **built for UWP** — the single reason any of this runs on an Xbox | **Daniel Worley** (worleydl) | libuwp: zlib, © 2025 |
-| **[N64ModernRuntime](https://github.com/N64Recomp/N64ModernRuntime)** — the runtime those recompilations run on | the **N64Recomp** project | GPL-3.0 |
-| **[RecompFrontend](https://github.com/N64Recomp/RecompFrontend)** — the in-game menus and configuration UI | the **N64Recomp** project | GPL-3.0 |
-| **[N64Recomp](https://github.com/N64Recomp/N64Recomp)** — statically recompiles N64 games into native executables | **Mr-Wiseguy** and the N64Recomp project | MIT |
-| **[rt64](https://github.com/rt64/rt64)** — the N64 renderer, with its enhancements | the **RT64** project | MIT |
-| **[SDL](https://github.com/libsdl-org/SDL)** — window, input and audio | **Sam Lantinga** and the SDL contributors | zlib |
+| **[San Francisco Rush 2049: Recompiled](https://github.com/n64hub/rush-2049-recomp)** and **[N64Recomp-browser](https://github.com/n64hub/N64Recomp-browser)** — the game, and the changes it needs in the libraries below | **n64hub**: AmazingAlek, Fridolin86, IZIDIOZZ and contributors, with Claude | GPL-3.0 |
+| **What it takes for the console**: [uwp-dep](https://github.com/worleydl/uwp-dep), with SDL2 and the rest already built, and their own versions of [RT64](https://github.com/worleydl/rt64-dev), [plume](https://github.com/worleydl/plume-uwp), [N64ModernRuntime](https://github.com/worleydl/N64ModernRuntime-dev) and [RecompFrontend](https://github.com/worleydl/RecompFrontend-dev), where nearly all that our patches change in them comes from | **Daniel Worley** | that of each project; libuwp's is zlib |
+| **[N64Recomp](https://github.com/N64Recomp/N64Recomp)** — turns a ROM's code into C | **Wiseguy** and contributors | MIT |
+| **[N64ModernRuntime](https://github.com/N64Recomp/N64ModernRuntime)** and **[RecompFrontend](https://github.com/N64Recomp/RecompFrontend)** — they stand in for the N64's own system, and bring the menus and the controllers | **Wiseguy** and contributors | GPL-3.0 |
+| **[RT64](https://github.com/rt64/rt64)** and **[plume](https://github.com/renderbag/plume)** — they draw | **Dario** and contributors | MIT |
+| **[mupen64plus-rsp-hle](https://github.com/mupen64plus/mupen64plus-rsp-hle)** — where the part that mixes the game's sound comes from | **Bobby Smiles** and the **Mupen64Plus** project | GPL-2.0 or later |
+| **[RmlUi](https://github.com/mikke89/RmlUi)**, **[LunaSVG](https://github.com/sammycage/lunasvg)** and **[FreeType](https://freetype.org)** — the pages, the drawings and the letters of the menus | the **RmlUi team**; **Samuel Ugochukwu**; the **FreeType project** | MIT; MIT; FTL |
+| **[SDL](https://github.com/libsdl-org/SDL)** — controllers, sound and window | **Sam Lantinga** and the SDL contributors | zlib |
+| **[Inter](https://rsms.me/inter/)** and **[PromptFont](https://shinmera.com/promptfont/)** — the letters of the menus, and the pictures of the buttons | **Rasmus Andersson** and the Inter project; **Yukari “Shinmera” Hafner** | OFL |
+| **[Zig](https://ziglang.org)** — it brings the clang that compiles for the N64. It does not go in the package | the **Zig Software Foundation**, and the LLVM contributors | MIT, and LLVM's |
 
-Special mention to **Daniel Worley**: the UWP builds in `uwp-dep` are what make an Xbox port of this possible. We did not build them, we used them.
+**The entry point for the console, the scripts and this documentation** are by **Recompilaciones**, under the same license as the game, the
+[GPL-3.0](LICENSE).
 
-**The packaging recipe, the tooling and this documentation** are by **Recompilaciones**.
+None of these people made this version for the Xbox. If something fails on the console, [say it here](https://github.com/jajdp/rush2049-xbox/issues),
+and not to them.
 
-
-Recipe and tooling by **Recompilaciones**, under the **[GPL-3.0](LICENSE)** — the license of the
-game project this recipe patches,
-[`n64hub/rush-2049-recomp`](https://github.com/n64hub/rush-2049-recomp), and of
-[N64ModernRuntime](https://github.com/N64Recomp/N64ModernRuntime) and
-[RecompFrontend](https://github.com/N64Recomp/RecompFrontend), whose lines the conflict
-resolutions quote. [N64Recomp](https://github.com/N64Recomp/N64Recomp) and
-[RT64](https://github.com/rt64/rt64) are MIT. The UWP forks the recipe builds on are
-**worleydl**'s. The cheats mod named above is **Deozaan**'s and is not distributed here.
-
-The game project is **written by AI** and says so itself; it is directed and play-tested by a
-person. That is its authors' statement, not a claim made here.
-
-*San Francisco Rush 2049* is © Atari Games / Midway. This project is not affiliated with them,
-with Microsoft, or with the authors of N64Recomp, RT64, the game project or the UWP forks. Rights
-holders: **jajdpmail@gmail.com**.
+*San Francisco Rush 2049* is © Atari Games / Midway. This project is not affiliated with them, nor with Microsoft, nor with the authors of the
+projects above, and it distributes nothing that belongs to them: see [`NOTICE.md`](NOTICE.md). Rights holders can write to **jajdpmail@gmail.com**.
