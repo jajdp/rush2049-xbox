@@ -39,9 +39,7 @@
     }
   ],
   "help": [
-    "Test Ghost Race, Battle and split screen",
-    "Test the Scenery Culling option set to Reduced on the console",
-    "Make it go on where it was when the console closes it in the background"
+    "Test Ghost Race, Battle and split screen"
   ],
   "tags": [
     "xbox",
