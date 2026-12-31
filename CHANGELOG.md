@@ -5,6 +5,16 @@ All notable changes to this repository. Dates are `YYYY-MM-DD`.
 This file is not translated: it is a historical record that grows with each version, and
 translating it would mean two histories that drift apart.
 
+## [1.1.1] — 2026-12-30
+
+The package this recipe makes has now been tried on an Xbox Series X as well, and it goes as it should. The recipe, the patches and the package are
+the same as in 1.1.0.
+
+### Changed
+
+- `README.md` and `docs/HOW-IT-WORKS.md` say what was tried on a Series X, how it runs there and what is still to be tried. They said that this package
+  had not been on one.
+
 ## [1.1.0] — 2026-12-30
 
 A guide that can be followed from an empty folder to a signed package. The one before could not: it asked for a `uwp/` project that this repository

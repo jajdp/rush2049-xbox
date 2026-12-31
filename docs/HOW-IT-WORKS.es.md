@@ -105,13 +105,13 @@ carrera entera. Cuál de esos cambios lo arregla, no se ha mirado.
 
 ## Cómo corre
 
-Medido el 2026-12-30 en una Xbox Series S, a 1920×1080 y con todo lo que trae puesto de fábrica:
+Medido el 2026-12-30 a 1920×1080, con todo lo que trae puesto de fábrica:
 
-| | Series S, demostración | Series S, una carrera |
-|---|---|---|
-| Imágenes por segundo, cada diez segundos | 26,7 en los diez primeros y 55,2 en los diez siguientes, mientras prepara los sombreadores y las letras; después, de 57,7 a 60,0 | de 59,6 a 60,0 |
-| La imagen que más tardó | 519 ms al arrancar; pasados 20 segundos, 230 ms | 163 ms al cargarla; corriendo, 53 ms |
-| Memoria, como mucho, de los 5 GB que da la consola | 1,4 GB | 1,4 GB |
+| | Series X, demostración | Series S, demostración | Series S, una carrera |
+|---|---|---|---|
+| Imágenes por segundo, cada diez segundos | 37,0 en los diez primeros y 58,4 en los diez siguientes, mientras prepara los sombreadores y las letras; después, de 59,2 a 60,1 | 26,7 en los diez primeros y 55,2 en los diez siguientes; después, de 57,7 a 60,0 | de 59,6 a 60,0 |
+| La imagen que más tardó | 296 ms al arrancar; pasados 20 segundos, 114 ms | 519 ms al arrancar; pasados 20 segundos, 230 ms | 163 ms al cargarla; corriendo, 53 ms |
+| Memoria, como mucho, de los 5 GB que da la consola | 1,3 GB | 1,4 GB | 1,4 GB |
 
 La demostración es la que sale sola si nadie toca nada, cinco minutos seguidos. La carrera, *Single Race* contra la máquina, casi tres minutos
 corriendo.
@@ -167,11 +167,15 @@ dentro la ruta de la carpeta.
 | El mod de los trucos | **CHEATS** sale en el menú principal, y los trucos cambian |
 | Quitarlo | De la lista de la consola solo se fue este juego |
 
+**El mismo paquete, en una Xbox Series X**, ese mismo día y también con otro nombre: instalado de cero, con la semilla antes; cinco minutos de
+demostración; el salto del estadio de Stunt, sin la banda gris; y salir con el botón Xbox en mitad de una carrera: al volver a los 50 segundos siguió
+donde estaba, y al abrir otro juego, la consola lo cerró.
+
 El juego se manejó con teclas mandadas desde un PC, por el portal, y con su propio `--input`.
 
 **Con un mando** se ha jugado a este port con paquetes anteriores a este: en una Series X, el 2026-11-05, las seis pistas de Circuit de principio a
 fin; y en una Series S, en diciembre de 2026. Lo que cambia desde entonces es el suavizado, las letras y el título agrandados, el contador y cómo se
 hace el paquete. El juego es la misma v0.1.46.
 
-**Sin probar en la consola con este paquete:** una Series X, un mando de verdad, el sonido oído por una persona, Ghost Race, Battle, la pantalla
-partida y elegir la ROM a mano.
+**Sin probar en la consola con este paquete:** un mando de verdad, el sonido oído por una persona, Ghost Race, Battle, la pantalla partida y elegir la
+ROM a mano. Y en la Series X, ni rebobinar, ni guardar, ni el mod de los trucos, ni diez minutos fuera.

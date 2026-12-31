@@ -106,13 +106,13 @@ and a whole race. Which of those changes does it was not looked into.
 
 ## How it runs
 
-Measured on 2026-12-30 on an Xbox Series S, at 1920×1080 and with everything it comes with:
+Measured on 2026-12-30 at 1920×1080, with everything it comes with:
 
-| | Series S, the demo | Series S, a race |
-|---|---|---|
-| Frames per second, every ten seconds | 26.7 in the first ten and 55.2 in the next ten, while it gets its shaders and its letters ready; after that, 57.7 to 60.0 | 59.6 to 60.0 |
-| The frame that took the longest | 519 ms when starting; after 20 seconds, 230 ms | 163 ms while it loaded; racing, 53 ms |
-| Memory, at most, of the 5 GB the console gives | 1.4 GB | 1.4 GB |
+| | Series X, the demo | Series S, the demo | Series S, a race |
+|---|---|---|---|
+| Frames per second, every ten seconds | 37.0 in the first ten and 58.4 in the next ten, while it gets its shaders and its letters ready; after that, 59.2 to 60.1 | 26.7 in the first ten and 55.2 in the next ten; after that, 57.7 to 60.0 | 59.6 to 60.0 |
+| The frame that took the longest | 296 ms when starting; after 20 seconds, 114 ms | 519 ms when starting; after 20 seconds, 230 ms | 163 ms while it loaded; racing, 53 ms |
+| Memory, at most, of the 5 GB the console gives | 1.3 GB | 1.4 GB | 1.4 GB |
 
 The demo is the one that comes up by itself if nobody touches anything, five minutes in a row. The race, a *Single Race* against the machine, nearly
 three minutes of racing.
@@ -168,11 +168,14 @@ carry the path of the folder are different.
 | The cheats mod | **CHEATS** comes up in the main menu, and the cheats change |
 | Removing it | Only this game went from the console's list |
 
+**The same package, on an Xbox Series X**, that same day and under another name too: installed from nothing, with the seed first; five minutes of the demo; the jump of the Stunt arena, without the grey band; and leaving with the Xbox button in the middle of a race: back
+after some 50 seconds, it went on where it was, and when another game was opened, the console closed it.
+
 The game was driven with keys sent from a PC, through the portal, and with its own `--input`.
 
 **With a controller** this port has been played with packages before this one: on a Series X, on 2026-11-05, the six tracks of Circuit from beginning
 to end; and on a Series S, in December 2026. What changes since then is the antialiasing, the bigger letters and title, the counter and how the
 package is made. The game is the same v0.1.46.
 
-**Not tested on the console with this package:** a Series X, a real controller, the sound heard by a person, Ghost Race, Battle, the split screen and
-choosing the ROM by hand.
+**Not tested on the console with this package:** a real controller, the sound heard by a person, Ghost Race, Battle, the split screen and choosing the
+ROM by hand. And on the Series X, neither rewinding, nor saving, nor the cheats mod, nor ten minutes away.

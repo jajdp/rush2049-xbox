@@ -15,8 +15,8 @@ No es un emulador. Es el programa de sus autores, compilado para la consola, y v
 ## En qué consola se probó
 
 **En una Xbox Series X y en una Xbox Series S**, las dos en modo desarrollador, y en las dos se ha jugado con un mando: en la Series X, las seis
-pistas de Circuit de principio a fin y el estadio de Stunt. Eso fue con un paquete anterior a esta receta. Lo que está probado con el que sale ahora,
-y lo que no, en [cómo se verificó](docs/HOW-IT-WORKS.es.md#cómo-se-verificó).
+pistas de Circuit de principio a fin y el estadio de Stunt. Eso fue con un paquete anterior a esta receta. El que sale ahora también ha corrido en las
+dos, manejado desde un PC, y va bien: lo que está probado con él, y lo que no, en [cómo se verificó](docs/HOW-IT-WORKS.es.md#cómo-se-verificó).
 
 Si lo juegas, [di aquí cómo te ha ido](https://github.com/jajdp/rush2049-xbox/issues).
 

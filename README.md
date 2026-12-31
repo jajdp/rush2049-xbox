@@ -15,8 +15,9 @@ and not *Rush 2: Extreme Racing USA*, from 1998, which is another game.
 ## Which console it was tested on
 
 **On an Xbox Series X and on an Xbox Series S**, both in Developer Mode, and it has been played on both with a controller: on the Series X, the six
-tracks of Circuit from beginning to end and the Stunt arena. That was with a package from before this recipe. What is tested with the one it makes
-now, and what is not, is in [how it was checked](docs/HOW-IT-WORKS.md#how-it-was-checked).
+tracks of Circuit from beginning to end and the Stunt arena. That was with a package from before this recipe. The one it makes now has run on both
+too, driven from a PC, and it goes well: what is tested with it, and what is not, is in
+[how it was checked](docs/HOW-IT-WORKS.md#how-it-was-checked).
 
 If you play it, [say here how it went](https://github.com/jajdp/rush2049-xbox/issues).
 
